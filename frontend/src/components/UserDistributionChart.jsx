@@ -6,7 +6,8 @@ import { PieChart, Pie, Cell, ResponsiveContainer } from "recharts"
 
 // User distribution data
 const USER_DATA = [
-  { name: "Parents", value: 1575, color: "#F97316" },
+  { name: "Total Parents", value: 1575, color: "#F97316" },
+  { name: "Total Learners", value: 11200, color: "#10B981" },
   { name: "Teachers", value: 120, color: "#10B981" },
   { name: "Staff", value: 85, color: "#EAB308" },
   { name: "Admin", value: 45, color: "#3B82F6" },
