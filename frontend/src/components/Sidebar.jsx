@@ -1,6 +1,7 @@
 // "use client"
 
 // import { useState } from "react"
+// import { useNavigate } from "react-router-dom"
 // import Drawer from "@mui/material/Drawer"
 // import List from "@mui/material/List"
 // import ListItem from "@mui/material/ListItem"
@@ -9,13 +10,12 @@
 // import ListItemText from "@mui/material/ListItemText"
 // import Box from "@mui/material/Box"
 // import Typography from "@mui/material/Typography"
-// import Divider from "@mui/material/Divider"
 // import Collapse from "@mui/material/Collapse"
 // import ExpandLess from "@mui/icons-material/ExpandLess"
 // import ExpandMore from "@mui/icons-material/ExpandMore"
 // import DashboardIcon from "@mui/icons-material/Dashboard"
 // import PersonIcon from "@mui/icons-material/Person"
-// import MenuBookIcon from "@mui/icons-material/MenuBook"
+// import SchoolIcon from "@mui/icons-material/School"
 // import PaymentIcon from "@mui/icons-material/Payment"
 // import AttachMoneyIcon from "@mui/icons-material/AttachMoney"
 // import AccountBalanceIcon from "@mui/icons-material/AccountBalance"
@@ -29,155 +29,23 @@
 // import LocalHospitalIcon from "@mui/icons-material/LocalHospital"
 // import AssignmentIcon from "@mui/icons-material/Assignment"
 // import SportsIcon from "@mui/icons-material/Sports"
-// import {
-//   MenuBook as LibraryIcon,
-//   Inventory as InventoryIcon,
-//   CloudDownload as DownloadIcon,
-//   Message as MessagesIcon,
-//   School as ExaminationsIcon,
-//   Security as DisciplineIcon,
-//   School as CertificateIcon,
-//   People as HRIcon,
-//   Group as CustomerIcon,
-//   Work as SupplierIcon,
-//   AttachMoney as ExpensesIcon,
-//   Business as AssetsIcon,
-//   Assessment as ReportsIcon,
-//   PointOfSale as FixedAssetsReportsIcon,
-//   MonetizationOn as FinancialReportsIcon,
-//   Insights as BIReportsIcon,
-//   Settings as SystemSettingsIcon,
-// } from "@mui/icons-material"
+// import MenuBookIcon from "@mui/icons-material/MenuBook"
+// import InventoryIcon from "@mui/icons-material/Inventory"
+// import CloudDownloadIcon from "@mui/icons-material/CloudDownload"
+// import MessageIcon from "@mui/icons-material/Message"
+// import SecurityIcon from "@mui/icons-material/Security"
+// import PeopleIcon from "@mui/icons-material/People"
+// import WorkIcon from "@mui/icons-material/Work"
+// import BusinessIcon from "@mui/icons-material/Business"
+// import AssessmentIcon from "@mui/icons-material/Assessment"
+// import PointOfSaleIcon from "@mui/icons-material/PointOfSale"
+// import MonetizationOnIcon from "@mui/icons-material/MonetizationOn"
+// import InsightsIcon from "@mui/icons-material/Insights"
+// import SettingsIcon from "@mui/icons-material/Settings"
 
-// const MENU_ITEMS = [
-//   { text: "Dashboard", icon: DashboardIcon, active: true },
-//   {
-//     text: "Learner Information",
-//     icon: PersonIcon,
-//     submenu: [
-//       "Learner Details",
-//       "Learner Admission",
-//       "Learner History",
-//       "Learner Login Credential",
-//       "Learner Categories",
-//       "Disabled Learner",
-//     ],
-//   },
-//   {
-//     text: "Academics",
-//     icon: MenuBookIcon,
-//     submenu: [
-//       "Learner Time Table",
-//       "Assign Learner Teacher",
-//       "Assign Subjects",
-//       "Promote Learner",
-//       "Subjects",
-//       "Level",
-//       "Class",
-//     ],
-//   },
-//   {
-//     text: "Billing Management",
-//     icon: PaymentIcon,
-//     submenu: [
-//       "Invoicing",
-//       "Receipting",
-//       "Search Bill Payment",
-//       "Search Due Bill",
-//       "Bill Master",
-//       "Bill Group",
-//       "Bill Type",
-//       "Payment",
-//       "Bill Discount",
-//       "Bill Carry Forward",
-//     ],
-//   },
-//   {
-//     text: "Multi-Currency",
-//     icon: AttachMoneyIcon,
-//     submenu: ["Currency", "Foreign Currency", "Home Credentials", "Daily Rates", "History Rates"],
-//   },
-//   {
-//     text: "General Ledger",
-//     icon: AccountBalanceIcon,
-//     submenu: ["Account Type", "GL Account", "Sub Account"],
-//   },
-//   {
-//     text: "Cash Book",
-//     icon: AccountBalanceWalletIcon,
-//     submenu: ["Cash Book Account", "Cash Book Processing", "Cash Book Report", "Make Deposits", "Undeposited Funds"],
-//   },
-//   {
-//     text: "Bank Reconciliation",
-//     icon: SyncAltIcon,
-//     submenu: ["Bank Year", "Reconcile Statement", "Statement Report"],
-//   },
-//   {
-//     text: "Journal",
-//     icon: BookIcon,
-//     submenu: ["Journal Account", "Journal Processing", "Journal Report"],
-//   },
-//   {
-//     text: "Uniforms",
-//     icon: CheckroomIcon,
-//     submenu: [
-//       "Types",
-//       "Groups",
-//       "Values",
-//       "Ware House",
-//       "Add Item",
-//       "Uniform POS",
-//       "Uniform Receipting",
-//       "Uniform Statement",
-//     ],
-//   },
-//   {
-//     text: "Dormitory",
-//     icon: HotelIcon,
-//     submenu: ["Dormitory Rooms", "Room Type", "Dormitory", "Learner Dormitory Report"],
-//   },
-//   {
-//     text: "Attendance",
-//     icon: AccessTimeIcon,
-//     submenu: ["Learner Attendance", "Attendance By Date", "Attendance Report"],
-//   },
-//   {
-//     text: "Transport",
-//     icon: DirectionsBusIcon,
-//     submenu: ["Routes", "Vehicles", "Assign Vehicle", "Learner Transport Report"],
-//   },
-//   {
-//     text: "Medical",
-//     icon: LocalHospitalIcon,
-//     submenu: ["Medical Practitioner", "Allergies", "Medical Details"],
-//   },
-//   {
-//     text: "Homework",
-//     icon: AssignmentIcon,
-//     submenu: ["Homework", "Homework Report"],
-//   },
-//   { text: "Sport", icon: SportsIcon },
-//   { text: "Library", icon: LibraryIcon },
-//   { text: "Inventory", icon: InventoryIcon },
-//   { text: "Download Centre", icon: DownloadIcon },
-//   { text: "Messages", icon: MessagesIcon },
-//   { text: "Examinations", icon: ExaminationsIcon },
-//   { text: "Discipline", icon: DisciplineIcon },
-//   { text: "Certificate", icon: CertificateIcon },
-//   { text: "HR & Payroll", icon: HRIcon },
-//   { text: "Customer", icon: CustomerIcon },
-//   { text: "Supplier", icon: SupplierIcon },
-//   { text: "MV Expenses", icon: ExpensesIcon },
-//   { text: "Fixed Assets", icon: AssetsIcon },
-//   { text: "Reports", icon: ReportsIcon },
-//   { text: "Fixed Assets Reports", icon: FixedAssetsReportsIcon },
-//   { text: "Financial Reports", icon: FinancialReportsIcon },
-//   { text: "BI Reports", icon: BIReportsIcon },
-//   { text: "System Settings", icon: SystemSettingsIcon },
-// ]
-
-// function Sidebar({ mobileOpen, handleDrawerToggle, drawerWidth }) {
+// export default function Sidebar({ open, drawerWidth, mobileOpen, handleDrawerToggle }) {
 //   const [expandedItems, setExpandedItems] = useState({})
+//   const navigate = useNavigate()
 
 //   const handleToggle = (itemText) => {
 //     setExpandedItems((prev) => ({
@@ -185,6 +53,164 @@
 //       [itemText]: !prev[itemText],
 //     }))
 //   }
+
+//   const handleNavigation = (path) => {
+//     if (path) {
+//       navigate(path)
+//       if (mobileOpen && handleDrawerToggle && window.innerWidth < 900) {
+//         handleDrawerToggle() 
+//       }
+//     }
+//   }
+
+//   const menuItems = [
+//     { text: "Dashboard", icon: DashboardIcon, path: "/dashboard" },
+//     {
+//       text: "Learner Information",
+//       icon: PersonIcon,
+//       submenu: [
+//         { text: "Learner Details", path: "/learner-information" },
+//         { text: "Learner Admission", path: "/learner-admission" },
+//         { text: "Learner History" },
+//         { text: "Learner Login Credential" },
+//         { text: "Learner Categories" },
+//         { text: "Disabled Learner" },
+//       ],
+//     },
+//     {
+//       text: "Academics",
+//       icon: SchoolIcon,
+//       submenu: [
+//         { text: "Learner Time Table" },
+//         { text: "Assign Learner Teacher" },
+//         { text: "Assign Subjects" },
+//         { text: "Promote Learner" },
+//         { text: "Subjects" },
+//         { text: "Level" },
+//         { text: "Class" },
+//       ],
+//     },
+//     {
+//       text: "Billing Management",
+//       icon: PaymentIcon,
+//       submenu: [
+//         { text: "Invoicing" },
+//         { text: "Receipting" },
+//         { text: "Search Bill Payment" },
+//         { text: "Search Due Bill" },
+//         { text: "Bill Master" },
+//         { text: "Bill Group" },
+//         { text: "Bill Type" },
+//         { text: "Payment" },
+//         { text: "Bill Discount" },
+//         { text: "Bill Carry Forward" },
+//       ],
+//     },
+//     {
+//       text: "Multi-Currency",
+//       icon: AttachMoneyIcon,
+//       submenu: [
+//         { text: "Currency" },
+//         { text: "Foreign Currency" },
+//         { text: "Home Credentials" },
+//         { text: "Daily Rates" },
+//         { text: "History Rates" },
+//       ],
+//     },
+//     {
+//       text: "General Ledger",
+//       icon: AccountBalanceIcon,
+//       submenu: [{ text: "Account Type" }, { text: "GL Account" }, { text: "Sub Account" }],
+//     },
+//     {
+//       text: "Cash Book",
+//       icon: AccountBalanceWalletIcon,
+//       submenu: [
+//         { text: "Cash Book Account" },
+//         { text: "Cash Book Processing" },
+//         { text: "Cash Book Report" },
+//         { text: "Make Deposits" },
+//         { text: "Undeposited Funds" },
+//       ],
+//     },
+//     {
+//       text: "Bank Reconciliation",
+//       icon: SyncAltIcon,
+//       submenu: [{ text: "Bank Year" }, { text: "Reconcile Statement" }, { text: "Statement Report" }],
+//     },
+//     {
+//       text: "Journal",
+//       icon: BookIcon,
+//       submenu: [{ text: "Journal Account" }, { text: "Journal Processing" }, { text: "Journal Report" }],
+//     },
+//     {
+//       text: "Uniforms",
+//       icon: CheckroomIcon,
+//       submenu: [
+//         { text: "Types" },
+//         { text: "Groups" },
+//         { text: "Values" },
+//         { text: "Ware House" },
+//         { text: "Add Item" },
+//         { text: "Uniform POS" },
+//         { text: "Uniform Receipting" },
+//         { text: "Uniform Statement" },
+//       ],
+//     },
+//     {
+//       text: "Dormitory",
+//       icon: HotelIcon,
+//       submenu: [
+//         { text: "Dormitory Rooms" },
+//         { text: "Room Type" },
+//         { text: "Dormitory" },
+//         { text: "Learner Dormitory Report" },
+//       ],
+//     },
+//     {
+//       text: "Attendance",
+//       icon: AccessTimeIcon,
+//       submenu: [{ text: "Learner Attendance" }, { text: "Attendance By Date" }, { text: "Attendance Report" }],
+//     },
+//     {
+//       text: "Transport",
+//       icon: DirectionsBusIcon,
+//       submenu: [
+//         { text: "Routes" },
+//         { text: "Vehicles" },
+//         { text: "Assign Vehicle" },
+//         { text: "Learner Transport Report" },
+//       ],
+//     },
+//     {
+//       text: "Medical",
+//       icon: LocalHospitalIcon,
+//       submenu: [{ text: "Medical Practitioner" }, { text: "Allergies" }, { text: "Medical Details" }],
+//     },
+//     {
+//       text: "Homework",
+//       icon: AssignmentIcon,
+//       submenu: [{ text: "Homework" }, { text: "Homework Report" }],
+//     },
+//     { text: "Sport", icon: SportsIcon },
+//     { text: "Library", icon: MenuBookIcon },
+//     { text: "Inventory", icon: InventoryIcon },
+//     { text: "Download Centre", icon: CloudDownloadIcon },
+//     { text: "Messages", icon: MessageIcon },
+//     { text: "Examinations", icon: SchoolIcon },
+//     { text: "Discipline", icon: SecurityIcon },
+//     { text: "Certificate", icon: SchoolIcon },
+//     { text: "HR & Payroll", icon: PeopleIcon },
+//     { text: "Customer", icon: PeopleIcon },
+//     { text: "Supplier", icon: WorkIcon },
+//     { text: "MV Expenses", icon: AttachMoneyIcon },
+//     { text: "Fixed Assets", icon: BusinessIcon },
+//     { text: "Reports", icon: AssessmentIcon },
+//     { text: "Fixed Assets Reports", icon: PointOfSaleIcon },
+//     { text: "Financial Reports", icon: MonetizationOnIcon },
+//     { text: "BI Reports", icon: InsightsIcon },
+//     { text: "System Settings", icon: SettingsIcon },
+//   ]
 
 //   const drawerContent = (
 //     <Box
@@ -194,15 +220,17 @@
 //         overflowY: "auto",
 //       }}
 //     >
+//       {/* Header */}
 //       <Box
 //         sx={{
 //           p: { xs: 2, md: 3 },
 //           display: "flex",
 //           alignItems: "center",
 //           gap: 1,
+//           borderBottom: "2px solid #059669",
 //         }}
 //       >
-//         <Box
+//         {/* <Box
 //           sx={{
 //             width: { xs: 20, sm: 30 },
 //             height: { xs: 20, sm: 30 },
@@ -211,19 +239,15 @@
 //             display: "flex",
 //             alignItems: "center",
 //             justifyContent: "center",
-//             fontWeight: "bold",
-//             color: "#10B981",
-//             fontSize: { xs: "10px", sm: "12px" },
 //           }}
 //         >
 //           <img src="s-favican.png" alt="School Logo" style={{ width: "100%", height: "100%", objectFit: "contain" }} />
-//         </Box>
+//         </Box> */}
 //         <Typography
 //           variant="h6"
 //           sx={{
-//             fontWeight: "strong",
+//             fontWeight: "bold",
 //             color: "#FFFFFF",
-//             mb: 0.5,
 //             fontSize: { xs: "1.1rem", md: "1.25rem" },
 //           }}
 //         >
@@ -233,8 +257,7 @@
 //           variant="body2"
 //           sx={{
 //             color: "#FFFFFF",
-//             fontWeight: "strong",
-//             mb: 0.5,
+//             fontWeight: "bold",
 //             fontSize: { xs: "1.1rem", md: "1.25rem" },
 //           }}
 //         >
@@ -242,10 +265,9 @@
 //         </Typography>
 //       </Box>
 
-//       <Divider sx={{ borderColor: "rgba(255, 255, 255, 0.2)" }} />
-
-//       <List sx={{ px: 2, py: 1 }}>
-//         {MENU_ITEMS.map((item, index) => (
+//       {/* Menu Items */}
+//       <List sx={{ px: 1, py: 2 }}>
+//         {menuItems.map((item, index) => (
 //           <div key={index}>
 //             <ListItem disablePadding sx={{ mb: 0.5 }}>
 //               <ListItemButton
@@ -267,9 +289,7 @@
 //                   if (item.submenu) {
 //                     handleToggle(item.text)
 //                   } else {
-//                     if (mobileOpen && window.innerWidth < 900) {
-//                       handleDrawerToggle()
-//                     }
+//                     handleNavigation(item.path)
 //                   }
 //                 }}
 //               >
@@ -285,7 +305,7 @@
 //                   primary={item.text}
 //                   primaryTypographyProps={{
 //                     fontSize: "0.875rem",
-//                     fontWeight: item.active ? 600 : 400,
+//                     fontWeight: 400,
 //                     color: "#FFFFFF",
 //                   }}
 //                 />
@@ -295,6 +315,7 @@
 //               </ListItemButton>
 //             </ListItem>
 
+//             {/* Submenu */}
 //             {item.submenu && (
 //               <Collapse in={expandedItems[item.text]} timeout="auto" unmountOnExit>
 //                 <List component="div" disablePadding>
@@ -313,16 +334,13 @@
 //                           },
 //                           py: 1,
 //                         }}
-//                         onClick={() => {
-//                           if (mobileOpen && window.innerWidth < 900) {
-//                             handleDrawerToggle()
-//                           }
-//                         }}
+//                         onClick={() => handleNavigation(subItem.path)}
 //                       >
 //                         <ListItemText
-//                           primary={subItem}
+//                           primary={subItem.text}
 //                           primaryTypographyProps={{
-//                             fontSize: "0.8rem",
+//                             fontSize: "0.8125rem",
+//                             fontWeight: 400,
 //                             color: "#FFFFFF",
 //                           }}
 //                         />
@@ -346,6 +364,7 @@
 //         flexShrink: { md: 0 },
 //       }}
 //     >
+//       {/* Mobile Drawer */}
 //       <Drawer
 //         variant="temporary"
 //         open={mobileOpen}
@@ -366,6 +385,7 @@
 //         {drawerContent}
 //       </Drawer>
 
+//       {/* Desktop Drawer */}
 //       <Drawer
 //         variant="permanent"
 //         sx={{
@@ -385,7 +405,6 @@
 //   )
 // }
 
-// export default Sidebar
 "use client"
 
 import { useState } from "react"
@@ -458,7 +477,7 @@ export default function Sidebar({ open, drawerWidth, mobileOpen, handleDrawerTog
       icon: PersonIcon,
       submenu: [
         { text: "Learner Details", path: "/learner-information" },
-        { text: "Learner Admission" },
+        { text: "Learner Admission", path: "/learner-admission" },
         { text: "Learner History" },
         { text: "Learner Login Credential" },
         { text: "Learner Categories" },
@@ -618,19 +637,6 @@ export default function Sidebar({ open, drawerWidth, mobileOpen, handleDrawerTog
           borderBottom: "2px solid #059669",
         }}
       >
-        {/* <Box
-          sx={{
-            width: { xs: 20, sm: 30 },
-            height: { xs: 20, sm: 30 },
-            borderRadius: "50%",
-            background: "#FFFFFF",
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-          }}
-        >
-          <img src="s-favican.png" alt="School Logo" style={{ width: "100%", height: "100%", objectFit: "contain" }} />
-        </Box> */}
         <Typography
           variant="h6"
           sx={{

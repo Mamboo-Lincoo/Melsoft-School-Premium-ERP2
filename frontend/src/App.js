@@ -78,7 +78,7 @@
 //             <Route
 //               path="/chat"
 //               element={
-//                 <PrivateRoute>
+ //                 <PrivateRoute>
 //                   <Box sx={{ display: "flex", minHeight: "100vh" }}>
 //                     <ChatWithMe />
 //                   </Box>
@@ -99,7 +99,8 @@ import Box from "@mui/material/Box"
 import { BrowserRouter, Routes, Route } from "react-router-dom"
 import Dashboard from "./components/Dashboard"
 import ChatWithMe from "./components/ChatWithMe"
-import LearnerInformation from "./components/LearnerInformation"
+import LearnerInformation from "./modules/LearneInformation/LearnerInformation"
+import LearnerAdmission from "./modules/LearneInformation/LearnerAdmission/LearnerAdmission"
 import { MessageProvider } from "./context/MessageContext"
 import Login from "./components/Login"
 import PrivateRoute from "./components/PrivateRoute"
@@ -187,6 +188,16 @@ function App() {
                 <PrivateRoute>
                   <Box sx={{ display: "flex", minHeight: "100vh" }}>
                     <LearnerInformation />
+                  </Box>
+                </PrivateRoute>
+              }
+            />
+            <Route
+              path="/learner-admission"
+              element={
+                <PrivateRoute>
+                  <Box sx={{ display: "flex", minHeight: "100vh" }}>
+                    <LearnerAdmission />
                   </Box>
                 </PrivateRoute>
               }

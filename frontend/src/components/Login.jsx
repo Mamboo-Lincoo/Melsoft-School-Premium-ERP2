@@ -58,7 +58,7 @@ function Login() {
         padding: { xs: 2, sm: 3 },
       }}
     >
-      <Box
+      {/* <Box
         sx={{
           position: "absolute",
           left: "10%",
@@ -72,7 +72,7 @@ function Login() {
       >
         <img
           src="/cartoon-book-with-character-illustration.jpg"
-          alt="Decorative illustration"
+          alt="No image"
           style={{ width: "100%", height: "100%", objectFit: "contain" }}
         />
       </Box>
@@ -89,12 +89,8 @@ function Login() {
           display: { xs: "none", lg: "block" },
         }}
       >
-        <img
-          src="/colorful-buildings-and-trees-illustration.jpg"
-          alt="Decorative buildings"
-          style={{ width: "100%", height: "100%", objectFit: "contain" }}
-        />
-      </Box>
+         
+      </Box> */}
 
       <Card
         sx={{
@@ -131,7 +127,12 @@ function Login() {
                 fontSize: { xs: "16px", sm: "18px" },
               }}
             >
-              MS
+              <img
+          src="s-favican.png"
+          alt="Decorative buildings"
+          style={{ width: "100%", height: "100%", objectFit: "contain" }}
+        />
+              {/* MS */}
             </Box>
             <Typography
               variant="h5"
